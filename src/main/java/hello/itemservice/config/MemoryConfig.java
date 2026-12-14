@@ -7,6 +7,11 @@ import hello.itemservice.service.ItemServiceV1;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * 수동 빈 설정 파일
+ */
+
+
 @Configuration
 public class MemoryConfig {
 
