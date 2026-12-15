@@ -83,6 +83,12 @@ public class JdbcTemplateItemRepositoryV1 implements ItemRepository {
         }
     }
 
+    /**
+     * 동적 쿼리 부분 코드가 너무나도 복잡하고 어렵다.
+     * -> 현재 검색 조건이 2개인데, 3,4개로 늘어나면 코드는 훨씬 더 늘어 난다.
+     * JDBC Template의 단점 : 동적 쿼리 작성이 어렵다.
+     * -> MyBatis는 동적 쿼리 작성에 강하다.
+     */
     @Override
     public List<Item> findAll(ItemSearchCond cond) {
 
