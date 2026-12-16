@@ -9,8 +9,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Commit;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.DefaultTransactionDefinition;
 
 import java.util.List;
@@ -34,22 +36,26 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  */
 
+/**
+ * @Transactional은 테스트 코드에서는 예외적으로 동작한다.
+ * -> 스프링은 @Trasanctional 적용 시, 쿼리문이 성공적으로 실행되면 커밋을 해버린다.
+ * 그런데 이전 시간에 테스트 원칙에서 언급했뜻이 각 테스트는 서로 격리돼야 한다. 고로 테스트가 끝나서 커밋이 돼면 안된다.
+ * 왜냐하면 테스트 코드의 찌꺼기 데이터가 남기 때문에 다른 테스트에 영향을 끼친다.
+ * 그래서 @Transactional은 테스트가 끝나면 커밋이 아니라 롤백이 실행된다.
+ *
+ * Q. 어? 만약 테스트하려는 메서드에 이미 @Transactional 선언돼 있으며 어떻게 되지? @Transactional이 2개가 되버리잖아?
+ * A. 우선 트랜잭션의 시작이 테스트 코드에서 시작하기 때문에, 해당 메서드의 트랜잭션은 테스트 코드의 트랜잭션을 "이어 받아서" 실행된다.
+ * (추후에, 트랜잭션 전파 부분에서 자세히 이 부분을 다룰 거기 때문에 대충 이렇게만 알고 있자. 즉 서로 다른 커넥션을 쓰는 것이 아니라
+ * 테스트 코드에서 획득한 트랜잭션 커넥션을 이어 받아서 사용)
+ *
+ */
+
+@Transactional
 @SpringBootTest
 class ItemRepositoryTest {
 
     @Autowired
     ItemRepository itemRepository;
-
-    @Autowired
-    PlatformTransactionManager transactionManager;
-
-    TransactionStatus status;
-
-    @BeforeEach
-    void beforeEach() {
-        // 트랜잭션 시작
-        this.status = transactionManager.getTransaction(new DefaultTransactionDefinition());
-    }
 
     @AfterEach
     void afterEach() {
@@ -59,9 +65,16 @@ class ItemRepositoryTest {
         }
 
         // 트랜잭션 롤백
-        transactionManager.rollback(this.status);
+        //transactionManager.rollback(this.status);
     }
 
+    /**
+     * 상황에 따라 테스트 종료 시, DB에 데이터가 잘 반영이 됐는 지 눈으로 확인하고 싶을 떄가 있다.
+     * 그러나 테스트 코드에서 @Transcational은 테스트 종료 시 모두 자동 롤백이 되기 때문에 불가능하다.
+     * 그럴 때에는 @Commit이나 @Rollback(false)를 이용하여, 테스트 종료시 커밋을 하게 만들면 된다.
+     */
+    //@Transactional
+    //@Commit // or @Rollback(false)
     @Test
     void save() {
         //given
