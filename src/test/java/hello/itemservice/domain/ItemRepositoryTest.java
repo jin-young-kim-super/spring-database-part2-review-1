@@ -24,6 +24,10 @@ import static org.assertj.core.api.Assertions.assertThat;
  * 여러 데이터들이 DB에 보관된 상태이다.
  * 그러다 보니 @Import를 JdbcTemplateV3Config로 바꾸는 순간 테스트 코드가 정상 동작하지 않는다.
  * -> 우리가 기대하는 테스트는 DB에 데이터가 없는 상태에서 테스트 코드가 돌아 가는 것이다.
+ *
+ * 정리 : 로컬의 애플리케이션과 테스트가 같은 DB를 사용하고 있는 결과로, 테스트가 우리가 기대하는 대로 동작하지 않는다.
+ * -> 해결방법 : 로컬 애플리케이션이 사용하느느 DB와 테스트가 사용하는 DB를 격리/분리 시키는 것이다.
+ *
  */
 
 @SpringBootTest
