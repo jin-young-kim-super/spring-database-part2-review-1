@@ -13,6 +13,19 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @SpringBootTest는 main 패키지의 @SpringBootApplication이 있는 파일을 찾고
+ * main의 설정 정보들을 가지고 와서 스프링 빈을 등록한다.
+ *
+ * 아래 테스트 코드의 문제점
+ * -> 이 코드는 예전 MemoryConfig 클래스를 @IMport했을 떄의 테스트 코드이다.
+ * 그러나 지금은 JdbcTemplateV3.config를 사용 중인데. 이건 메모리 DB가 아닌 실제 DB이다.
+ * 그러다 보니, 우리가 여태껏 서버를 띄우고 화면에서 저장한 데이터들과 아래 테스트 코드를 몇 번 실행한 결과로
+ * 여러 데이터들이 DB에 보관된 상태이다.
+ * 그러다 보니 @Import를 JdbcTemplateV3Config로 바꾸는 순간 테스트 코드가 정상 동작하지 않는다.
+ * -> 우리가 기대하는 테스트는 DB에 데이터가 없는 상태에서 테스트 코드가 돌아 가는 것이다.
+ */
+
 @SpringBootTest
 class ItemRepositoryTest {
 
