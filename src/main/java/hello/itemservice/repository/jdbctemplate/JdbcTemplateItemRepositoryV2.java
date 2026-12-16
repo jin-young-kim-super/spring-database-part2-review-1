@@ -134,6 +134,17 @@ public class JdbcTemplateItemRepositoryV2 implements ItemRepository {
         return result;
     }
 
+    /**
+     * BeanPropertyRowMapper : ResultSet에 있는 DB 컬럼(스네이크 기법)을 자바 빈 프로퍼티 규약을 기반으로 자동으로 캐멀표기 법으로 변환하여
+     * Item 객체에 해당 되는 필드에 매필을 해서 item 객체를 반환
+     *
+     * Q. 만약에 findALl메서드에서 "select item_name"이 아니라, "select item_nameV1"인 경우에는 어떻게 될까?
+     * 이 경우에는 ItemNameV1이라는 필드 명이 없기 때문에 자바 빈 프로퍼티 규약 기반으로 매핑이 안 되지 않나?
+     *
+     * A. 그렇다! 그래서 JdbcTempalte, Maybatis 같은 곳에서는 별칭 as를 활용하여 select item_nameV1 "as itemName"과 괕이
+     * 자바 프로퍼티 규약이 적용될 수 있도록 많이 사용하는 방법이다. 이렇게 되면 setItemName()을 통해 ResultSet의 결과값이 객체 필드에 잘 매핑된다.
+     */
+
     private RowMapper<Item> itemRowMapper() {
         // Item 객체의 필드명을 기반으로 자동으로 snake기법의 컬럼명을 매핑해서 객체로 변환
         // -> 물론 ResultSet에 반환된 칼럼명이다!!!
