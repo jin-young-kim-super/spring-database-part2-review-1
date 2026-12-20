@@ -28,7 +28,7 @@
             </if>
             <if test="maxPrice != null">
                 and price &lt;= #{maxPrice}
-            </if> ㅠ
+            </if>
         </where>
     </select>
 </mapper>
