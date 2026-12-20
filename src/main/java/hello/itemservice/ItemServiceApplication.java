@@ -48,18 +48,18 @@ public class ItemServiceApplication {
 	 * -> 스프링 부트는 자동으로 DataSource를 등록하지만, 항상 수동 설정이 우선권을 가지므로
 	 * 아래의 dataSource 구현체가 사용이 된다.
 	 */
-	@Bean
-	@Profile("test")
-	public DataSource dataSource() {
-		log.info("메모리 데이터베이스 초기화");
-		DriverManagerDataSource dataSource = new DriverManagerDataSource();
-		// DataSource는 h2 Driver(JDBC 구현체)를 사용하겠다고 지정
-		dataSource.setDriverClassName("org.h2.Driver");
-
-		// mem:db -> memory DB(h2 임베디드 모드)
-		dataSource.setUrl("jdbc:h2:mem:db;DB_CLOSE_DELAY=-1");
-		dataSource.setUsername("sa");
-		dataSource.setPassword("");
-		return dataSource;
-	}
+//	@Bean
+//	@Profile("test")
+//	public DataSource dataSource() {
+//		log.info("메모리 데이터베이스 초기화");
+//		DriverManagerDataSource dataSource = new DriverManagerDataSource();
+//		// DataSource는 h2 Driver(JDBC 구현체)를 사용하겠다고 지정
+//		dataSource.setDriverClassName("org.h2.Driver");
+//
+//		// mem:db -> memory DB(h2 임베디드 모드)
+//		dataSource.setUrl("jdbc:h2:mem:db;DB_CLOSE_DELAY=-1");
+//		dataSource.setUsername("sa");
+//		dataSource.setPassword("");
+//		return dataSource;
+//	}
 }
