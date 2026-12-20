@@ -2,11 +2,15 @@ package hello.itemservice;
 
 import hello.itemservice.config.*;
 import hello.itemservice.repository.ItemRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+import javax.sql.DataSource;
 
 /**
  * @Import(MemoryConfig.class) : @Configuration이 붙은 메인 설정 클래스 혹은 @SpringBootApplication 위에 보통 붙이며
@@ -23,6 +27,7 @@ import org.springframework.context.annotation.Profile;
  *
  */
 
+@Slf4j
 @Import(JdbcTemplateV3Config.class)
 @SpringBootApplication(scanBasePackages = "hello.itemservice.web")
 public class ItemServiceApplication {
@@ -38,4 +43,23 @@ public class ItemServiceApplication {
 		return new TestDataInit(itemRepository);
 	}
 
+	/**
+	 * @SpringBootTest 실행시에만 아래가 동작
+	 * -> 스프링 부트는 자동으로 DataSource를 등록하지만, 항상 수동 설정이 우선권을 가지므로
+	 * 아래의 dataSource 구현체가 사용이 된다.
+	 */
+	@Bean
+	@Profile("test")
+	public DataSource dataSource() {
+		log.info("메모리 데이터베이스 초기화");
+		DriverManagerDataSource dataSource = new DriverManagerDataSource();
+		// DataSource는 h2 Driver(JDBC 구현체)를 사용하겠다고 지정
+		dataSource.setDriverClassName("org.h2.Driver");
+
+		// mem:db -> memory DB(h2 임베디드 모드)
+		dataSource.setUrl("jdbc:h2:mem:db;DB_CLOSE_DELAY=-1");
+		dataSource.setUsername("sa");
+		dataSource.setPassword("");
+		return dataSource;
+	}
 }
