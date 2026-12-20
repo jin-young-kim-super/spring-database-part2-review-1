@@ -32,6 +32,10 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 	//H2 데이터베이스 추가
 	runtimeOnly 'com.h2database:h2'
+
+	// 뒤에 버전 정보가 있는 라이브러리는 스프링이 자동으로 버전 관리를 해주지 않는 것들이다. ;
+	// -> h2, jdbc, lombok은 스프링이 자동으로 버전관리를 해주는 라이브러리이다.
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:4.0.1'
 }
 
 tasks.named('test') {
