@@ -5,11 +5,18 @@ import hello.itemservice.repository.ItemRepository;
 import hello.itemservice.repository.ItemSearchCond;
 import hello.itemservice.repository.ItemUpdateDto;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * MyBatis 구현체는 JDBC Template과 마찬가지로, 스프링 예외 변환(DataAccessException)을 자동으로 던진다.
+ */
+
+
+@Slf4j
 @Repository
 @RequiredArgsConstructor
 public class MyBatisItemRepository implements ItemRepository {
@@ -22,6 +29,9 @@ public class MyBatisItemRepository implements ItemRepository {
 
     @Override
     public Item save(Item item) {
+        // ItemMapper의 프록시 객체 출력
+        // -> 동적 프록시에 대해서는 스프링 고급편에서 자세히 다룬다.
+        log.info("itemMapper class={}",itemMapper.getClass());
         itemMapper.save(item);
         return item;
     }
